@@ -1,0 +1,897 @@
+/* ==================================
+   CSS VARIABLES - Enhanced Design System
+   ================================== */
+:root {
+    /* Color Palette - Deeper Emerald & Brighter Gold */
+    --color-primary: #063d2e;
+    /* Very Deep Emerald Green */
+    --color-primary-light: #128266;
+    --color-secondary: #ebd369;
+    /* Brighter Metallic Gold for max contrast */
+    --color-secondary-light: #fbe68a;
+
+    --color-dark: #0a0f18;
+    /* Richer dark */
+    --color-dark-light: #162032;
+    --color-light: #f8fafc;
+    --color-white: #ffffff;
+    --color-gray: #94a3b8;
+    --color-gray-light: #cbd5e1;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    --gradient-gold: linear-gradient(135deg, #d4af37, #fdf4b1, #b38728, #fbf5b7, #aa771c);
+
+    /* Variables for glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.4);
+
+    /* Typography */
+    /* Primary font for headings (Nastaliq), Fallback Arabic, Fallback body */
+    --font-heading: 'Noto Nastaliq Urdu', serif;
+    --font-body: 'Noto Sans Arabic', sans-serif;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-slow: 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ==================================
+   RESET & GLOBAL STYLES
+   ================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* RTL adjustments */
+    text-align: right;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    line-height: 1.8;
+    overflow-x: hidden;
+    font-size: 1.05rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-white);
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    /* Important for RTL */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.py-section {
+    padding: 120px 0;
+}
+
+.mt-4 {
+    margin-top: 2.5rem;
+}
+
+/* Custom Text Gradients */
+.text-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    padding-bottom: 10px;
+    /* Accounts for deep Nastaliq descenders */
+    line-height: 1.4;
+}
+
+/* ==================================
+   CUSTOM CURSOR
+   ================================== */
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-secondary);
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+    box-shadow: 0 0 10px var(--color-secondary);
+}
+
+.cursor-outline {
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(235, 211, 105, 0.6);
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9998;
+    pointer-events: none;
+    transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+    transition-timing-function: ease-out;
+}
+
+.cursor-hover .cursor-dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-white);
+    box-shadow: 0 0 15px var(--color-white);
+}
+
+.cursor-hover .cursor-outline {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(1px);
+    /* More subtle blur */
+}
+
+a,
+button,
+input,
+.hover-target {
+    cursor: none;
+}
+
+/* ==================================
+   BUTTONS
+   ================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 34px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    border: none;
+    z-index: 1;
+    font-family: var(--font-body);
+}
+
+.btn-large {
+    padding: 18px 42px;
+    font-size: 1.25rem;
+}
+
+.primary-btn {
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    box-shadow: 0 6px 20px rgba(6, 61, 46, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.primary-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-gold);
+    z-index: -1;
+    transition: opacity var(--transition-normal);
+    opacity: 0;
+}
+
+.primary-btn:hover::before {
+    opacity: 1;
+}
+
+.primary-btn:hover {
+    box-shadow: 0 10px 30px rgba(235, 211, 105, 0.3);
+    transform: translateY(-3px);
+    color: var(--color-dark);
+    border-color: transparent;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--color-white);
+    border: 2px solid var(--color-secondary);
+}
+
+.secondary-btn:hover {
+    background: var(--color-secondary);
+    color: var(--color-dark);
+    box-shadow: 0 8px 25px rgba(235, 211, 105, 0.3);
+    transform: translateY(-3px);
+}
+
+/* ==================================
+   HEADER & NAVIGATION
+   ================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 0;
+    z-index: 1000;
+    transition: all var(--transition-normal);
+}
+
+.header.scrolled {
+    background: rgba(10, 15, 24, 0.85);
+    /* Darker backdrop */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 15px 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-white);
+    /* No letter spacing for Nastaliq, it breaks ligatures */
+}
+
+.logo span {
+    color: var(--color-secondary);
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-link {
+    font-size: 1.15rem;
+    font-weight: 500;
+    position: relative;
+    color: var(--color-gray-light);
+    font-family: var(--font-body);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    /* RTL adjusted */
+    width: 0;
+    height: 2px;
+    background: var(--gradient-gold);
+    transition: width var(--transition-normal);
+}
+
+.nav-link:hover {
+    color: var(--color-white);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ==================================
+   HERO SECTION
+   ================================== */
+.hero {
+    height: 100vh;
+    min-height: 750px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1b2636 0%, #0a0f18 100%);
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    opacity: 0.5;
+    animation: float 25s infinite ease-in-out;
+}
+
+.shape-1 {
+    width: 45vw;
+    height: 45vw;
+    background: var(--color-primary);
+    top: -15vw;
+    right: -10vw;
+    /* RTL Adjusted */
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 35vw;
+    height: 35vw;
+    background: rgba(235, 211, 105, 0.2);
+    bottom: -10vw;
+    left: -5vw;
+    animation-delay: -5s;
+    animation-duration: 30s;
+}
+
+.shape-3 {
+    width: 25vw;
+    height: 25vw;
+    background: var(--color-primary-light);
+    top: 30%;
+    left: 20%;
+    animation-delay: -10s;
+    animation-duration: 35s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(-5%, 5%) scale(1.1);
+    }
+
+    66% {
+        transform: translate(5%, -8%) scale(0.95);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 24px;
+    background: rgba(235, 211, 105, 0.1);
+    border: 1px solid rgba(235, 211, 105, 0.4);
+    border-radius: 50px;
+    color: var(--color-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+}
+
+.hero-title {
+    font-size: 4rem;
+    /* Adjusted for Nastaliq weight */
+    line-height: 1.5;
+    /* Nastaliq needs larger line height */
+    margin-bottom: 25px;
+    text-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-gray-light);
+    margin-bottom: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    opacity: 0.8;
+    z-index: 10;
+}
+
+.scroll-indicator p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.mouse {
+    width: 28px;
+    height: 48px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    position: relative;
+}
+
+.wheel {
+    width: 4px;
+    height: 10px;
+    background: var(--color-secondary);
+    border-radius: 2px;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scroll 2s infinite;
+}
+
+@keyframes scroll {
+    0% {
+        top: 8px;
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 25px;
+        opacity: 0;
+    }
+}
+
+/* ==================================
+   SERVICES SECTION (Premium Glass Morphism)
+   ================================== */
+.section-header {
+    margin-bottom: 70px;
+}
+
+.section-title {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    color: var(--color-secondary);
+    /* Give section titles the gold pop */
+}
+
+.section-desc {
+    color: var(--color-gray-light);
+    font-size: 1.25rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 40px;
+}
+
+.glass-card {
+    background: rgba(22, 32, 50, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    padding: 50px 40px;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    overflow: hidden;
+    /* Box shadow to give 3d pop */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* Active Mouse tracking glow injected by JS */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: var(--mouse-y);
+    left: var(--mouse-x);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(235, 211, 105, 0.15) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glass-card:hover {
+    transform: translateY(-15px);
+    border-color: rgba(235, 211, 105, 0.4);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(6, 61, 46, 0.4);
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(6, 61, 46, 0.8), rgba(18, 130, 102, 0.4));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: var(--color-secondary);
+    margin-bottom: 35px;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Bouncy transition */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card:hover .card-icon {
+    background: var(--gradient-gold);
+    color: var(--color-dark);
+    transform: scale(1.15) rotate(10deg);
+}
+
+.glass-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-family: var(--font-heading);
+}
+
+.glass-card p {
+    color: var(--color-gray-light);
+    margin-bottom: 35px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-secondary);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.card-link i {
+    transition: transform var(--transition-fast);
+}
+
+/* RTL: arrow points left when moving forward */
+.card-link:hover i {
+    transform: translateX(-8px);
+}
+
+/* ==================================
+   BANNER / CTA SECTION
+   ================================== */
+.banner {
+    position: relative;
+    background: url('assets/images/hero_image.png') center/cover no-repeat;
+    background-color: var(--color-primary);
+    background-blend-mode: multiply;
+    text-align: center;
+    color: var(--color-white);
+}
+
+/* Richer gradient for the banner overlay */
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(10, 15, 24, 0.95) 0%, rgba(6, 61, 46, 0.85) 100%);
+    z-index: 1;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.banner-content h2 {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.banner-content p {
+    font-size: 1.35rem;
+    color: var(--color-gray-light);
+    line-height: 1.8;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+    padding-top: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item h3 {
+    display: inline;
+    font-size: 3.5rem;
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    /* Numbers look better in Sans-Serif */
+}
+
+.stat-item span {
+    font-size: 2.5rem;
+    color: var(--color-secondary);
+    font-weight: bold;
+}
+
+.stat-item p {
+    font-size: 1.25rem;
+    color: var(--color-white);
+    margin-top: 10px;
+    font-family: var(--font-heading);
+}
+
+/* ==================================
+   FOOTER
+   ================================== */
+.footer {
+    background: #05080c;
+    padding-top: 100px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.footer p {
+    color: var(--color-gray);
+    font-size: 1.1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.social-links a {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1.2rem;
+}
+
+.social-links a:hover {
+    background: var(--gradient-gold);
+    color: var(--color-dark);
+    transform: translateY(-5px);
+    border-color: transparent;
+    box-shadow: 0 10px 20px rgba(235, 211, 105, 0.2);
+}
+
+.footer h4 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 10px;
+    font-family: var(--font-heading);
+}
+
+.footer h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    /* RTL adjusted */
+    width: 40px;
+    height: 3px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: var(--color-gray-light);
+    font-size: 1.1rem;
+}
+
+.footer-links a:hover {
+    color: var(--color-secondary);
+    padding-right: 8px;
+    /* RTL adjusted */
+}
+
+.contact-info li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+    color: var(--color-gray-light);
+    font-size: 1.1rem;
+}
+
+.contact-info i {
+    color: var(--color-secondary);
+    margin-top: 6px;
+    font-size: 1.2rem;
+}
+
+.footer-bottom {
+    padding: 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--color-gray);
+    font-size: 1rem;
+}
+
+/* ==================================
+   ANIMATIONS (Scroll Reveal)
+   ================================== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 {
+    transition-delay: 0.15s;
+}
+
+.delay-2 {
+    transition-delay: 0.3s;
+}
+
+.delay-3 {
+    transition-delay: 0.45s;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+   ================================== */
+@media (max-width: 992px) {
+    .header {
+        padding: 20px 0;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.15rem;
+    }
+
+    .hero-cta {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+
+    * {
+        cursor: auto;
+    }
+
+    a,
+    button,
+    input,
+    .hover-target {
+        cursor: pointer;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
